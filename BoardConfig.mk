@@ -89,7 +89,7 @@ BOARD_KERNEL_SEPARATED_DT := true
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset 0x02000000 --tags_offset 0x01e00000
 TARGET_KERNEL_ADDITIONAL_FLAGS := DTC_EXT=$(OUT_DIR)/host/linux-x86/bin/dtc HOSTCC=$(TARGET_KERNEL_CLANG_PATH)/bin/clang HOSTCXX=$(TARGET_KERNEL_CLANG_PATH)/bin/clang++
 TARGET_KERNEL_SOURCE := kernel/samsung/msm8974
-TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(ANDROID_BUILD_TOP)/prebuilts/gcc/linux-x86/arm/gcc16/bin/arm-unknown-eabihf-
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := ./prebuilts/gcc/linux-x86/arm/gcc16/bin/arm-unknown-eabihf-
 
 
 # Legacy BLOB Support
