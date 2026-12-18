@@ -13,6 +13,7 @@ ro.sys.fw.dex2oat_thread_count=4
 
 # BPF
 ro.kernel.ebpf.supported=false
+ro.dalvik.vm.enable_uffd_gc=false
 
 # Camera
 camera2.portability.force_api=1

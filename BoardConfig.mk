@@ -18,6 +18,8 @@ COMMON_PATH := device/samsung/msm8974-common
 TARGET_BOARD_PLATFORM := msm8974
 
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_PREBUILT_ELF_FILES := true
+AB_OTA_UPDATER := false
 
 # Architecture
 TARGET_ARCH := arm
@@ -41,8 +43,8 @@ AUDIO_FEATURE_ENABLED_EXTENDED_COMPRESS_FORMAT := true
 BOARD_USES_ALSA_AUDIO := true
 USE_CUSTOM_AUDIO_POLICY := 1
 
-# Binder API version
-TARGET_USES_64_BIT_BINDER := true
+# Binder API version (64-bit binder is default in Android 16+)
+# TARGET_USES_64_BIT_BINDER := true
 
 # Bluetooth
 BOARD_HAVE_BLUETOOTH_BCM := true
@@ -79,14 +81,14 @@ TARGET_SPECIFIC_HEADER_PATH += $(COMMON_PATH)/include
 BOARD_CUSTOM_BOOTIMG := true
 BOARD_CUSTOM_BOOTIMG_MK := hardware/samsung/mkbootimg.mk
 BOARD_KERNEL_BASE := 0x00000000
-BOARD_KERNEL_CMDLINE := console=none androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x37 ehci-hcd.park=3
-#BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := console=none androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x37 ehci-hcd.park=3 androidboot.boot_device=msm_sdcc.1 androidboot.bootdevice=msm_sdcc.1 androidboot.boot_devices=any
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 TARGET_KERNEL_CLANG_COMPILE := false
 BOARD_KERNEL_IMAGE_NAME := zImage
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_SEPARATED_DT := true
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset 0x02000000 --tags_offset 0x01e00000
-TARGET_KERNEL_ADDITIONAL_FLAGS := HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-line-argument"
+TARGET_KERNEL_ADDITIONAL_FLAGS := DTC_EXT=$(OUT_DIR)/host/linux-x86/bin/dtc HOSTCC=$(TARGET_KERNEL_CLANG_PATH)/bin/clang HOSTCXX=$(TARGET_KERNEL_CLANG_PATH)/bin/clang++
 TARGET_KERNEL_SOURCE := kernel/samsung/msm8974
 
 # Legacy BLOB Support
@@ -126,6 +128,10 @@ TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
 
 # Qualcomm support
 BOARD_USES_QCOM_HARDWARE := true
+QCOM_HARDWARE_VARIANT := msm8974
+
+# Graphics / Legacy Gralloc
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
 
 # Recovery
 ifneq ($(WITH_TWRP),true)
@@ -143,7 +149,7 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private 
 
 # SOONG
-PRODUCT_SOONG_NAMESPACES += hardware/samsung
+PRODUCT_SOONG_NAMESPACES += hardware/samsung hardware/broadcom/libbt
 
 # TWRP Support - Optional
 # export WITH_TWRP=true
