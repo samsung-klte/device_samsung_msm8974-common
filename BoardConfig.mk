@@ -68,7 +68,7 @@ TARGET_USES_ION := true
 
 # Filesystem
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_ROOT_EXTRA_FOLDERS := firmware firmware-modem efs
+BOARD_ROOT_EXTRA_FOLDERS := firmware firmware-modem efs metadata
 BOARD_ROOT_EXTRA_SYMLINKS := /data/tombstones:/tombstones
 TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs
 TARGET_USERIMAGES_USE_EXT4 := true

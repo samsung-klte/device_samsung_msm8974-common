@@ -1,0 +1,4 @@
+# First stage mount fstab (ramdisk). Android 17 libfstab no longer reads the
+# device tree fstab node (firmware/android/fstab), so /system comes from here.
+#<src>                                             <mnt_point>     <type>  <mnt_flags>                 <fs_mgr_flags>
+/dev/block/platform/msm_sdcc.1/by-name/system      /system         ext4    ro,barrier=1,discard        wait,first_stage_mount

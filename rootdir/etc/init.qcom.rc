@@ -28,6 +28,10 @@
 import /vendor/etc/init/hw/init.qcom.usb.rc
 
 on early-init
+    # Mount tmpfs on /metadata for A17 aconfigd flag storage
+    mount tmpfs tmpfs /metadata nosuid nodev noexec mode=0755
+    restorecon /metadata
+
     # Increase max readahead size to 512 KB
     restorecon --recursive /sys/block/mmcblk0/queue
     restorecon --recursive /sys/block/mmcblk1/queue
