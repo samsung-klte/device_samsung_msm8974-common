@@ -99,7 +99,7 @@ ro.recovery.skip_ev_rel_input=true
 debug.sensors=1
 
 # System
-ro.vndk.version=current
+# ro.vndk.version removed for Android 17 (VNDK deprecated; breaks linkerconfig)
 
 # Tethering
 net.tethering.noprovisioning=true
