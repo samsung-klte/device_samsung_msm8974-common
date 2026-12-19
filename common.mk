@@ -231,6 +231,7 @@ PRODUCT_COPY_FILES += \
 # Radio
 PRODUCT_PACKAGES += \
     CarrierConfigOverlay \
+    libcnefeatureconfig \
     libsecnativefeature \
     libril_shim \
     librmnetctl \

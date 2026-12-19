@@ -99,7 +99,8 @@ TARGET_LD_SHIM_LIBS += \
 
 TARGET_PROCESS_SDK_VERSION_OVERRIDE += \
     /system/bin/mediaserver=22 \
-    /system/vendor/bin/mm-qcamera-daemon=22
+    /system/vendor/bin/mm-qcamera-daemon=22 \
+    /system/vendor/lib/libmmjpeg.so=22
 
 # Legacy memfd
 TARGET_HAS_MEMFD_BACKPORT := true
