@@ -37,11 +37,6 @@
         <fqname>@1.0::IDrmFactory/default</fqname>
     </hal>
     <hal format="hidl">
-        <name>android.hardware.gatekeeper</name>
-        <transport>hwbinder</transport>
-        <fqname>@1.0::IGatekeeper/default</fqname>
-    </hal>    
-    <hal format="hidl">
         <name>android.hardware.gnss</name>
         <transport>hwbinder</transport>
         <fqname>@1.0::IGnss/default</fqname>
