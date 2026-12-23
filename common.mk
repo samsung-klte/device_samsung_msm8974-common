@@ -84,7 +84,7 @@ PRODUCT_PACKAGES += \
     libstdc++_vendor \
     libstdc++_vendor_symlink \
     libxml2 \
-    Aperture
+    Camera2
 
 # Charger
 PRODUCT_PACKAGES += \

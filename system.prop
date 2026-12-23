@@ -22,6 +22,7 @@ persist.sys.usb.config=adb
 
 # Camera
 camera2.portability.force_api=1
+media.stagefright.record-yuv=true
 
 # Dalvikheap
 dalvik.vm.heapstartsize=16m
