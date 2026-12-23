@@ -74,8 +74,15 @@ PRODUCT_PACKAGES += \
     camera.device@1.0-impl \
     camera.device@3.2-impl \
     camera.msm8974 \
+    libandroid_vendor_symlink \
+    libcamera_client.vendor \
+    libsensor_vendor \
+    libsensor_vendor_symlink \
+    libsensorndkbridge \
     libshim_binder \
     libshim_camera \
+    libstdc++_vendor \
+    libstdc++_vendor_symlink \
     libxml2 \
     Aperture
 
@@ -232,9 +239,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     CarrierConfigOverlay \
     libcnefeatureconfig \
+    libmedia.vendor \
+    libnetutils.vendor \
     libsecnativefeature \
     libril_shim \
     librmnetctl \
+    libsqlite.vendor \
     libxml2
 
 # Ramdisk

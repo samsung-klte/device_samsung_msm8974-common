@@ -5,9 +5,6 @@
 
 cc_library_shared {
     srcs: ["libril_shim.cpp"],
-    shared_libs: [
-        "libaudioclient",
-    ],
     name: "libril_shim",
     compile_multilib: "32",
     vendor: true,

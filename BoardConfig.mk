@@ -81,7 +81,7 @@ TARGET_SPECIFIC_HEADER_PATH += $(COMMON_PATH)/include
 BOARD_CUSTOM_BOOTIMG := true
 BOARD_CUSTOM_BOOTIMG_MK := hardware/samsung/mkbootimg.mk
 BOARD_KERNEL_BASE := 0x00000000
-BOARD_KERNEL_CMDLINE := console=none androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x37 ehci-hcd.park=3 androidboot.boot_device=msm_sdcc.1 androidboot.bootdevice=msm_sdcc.1 androidboot.boot_devices=any
+BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom androidboot.bootdevice=msm_sdcc.1 androidboot.boot_devices=any user_debug=31 msm_rtb.filter=0x3F
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 TARGET_KERNEL_CLANG_COMPILE := false
 BOARD_KERNEL_IMAGE_NAME := zImage
@@ -100,7 +100,9 @@ TARGET_LD_SHIM_LIBS += \
 TARGET_PROCESS_SDK_VERSION_OVERRIDE += \
     /system/bin/mediaserver=22 \
     /system/vendor/bin/mm-qcamera-daemon=22 \
-    /system/vendor/lib/libmmjpeg.so=22
+    /vendor/bin/mm-qcamera-daemon=22 \
+    /system/vendor/lib/libmmjpeg.so=22 \
+    /system/vendor/lib/libmmcamera_faceproc.so=22
 
 # Legacy memfd
 TARGET_HAS_MEMFD_BACKPORT := true

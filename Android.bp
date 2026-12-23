@@ -5,3 +5,27 @@
 
 soong_namespace {
 }
+
+install_symlink {
+    name: "libstdc++_vendor_symlink",
+    vendor: true,
+    installed_location: "lib/libstdc++.so",
+    symlink_target: "/vendor/lib/libstdc++_vendor.so",
+    required: ["libstdc++_vendor"],
+}
+
+install_symlink {
+    name: "libandroid_vendor_symlink",
+    vendor: true,
+    installed_location: "lib/libandroid.so",
+    symlink_target: "/vendor/lib/libsensorndkbridge.so",
+    required: ["libsensorndkbridge"],
+}
+
+install_symlink {
+    name: "libsensor_vendor_symlink",
+    vendor: true,
+    installed_location: "lib/libsensor.so",
+    symlink_target: "/vendor/lib/libsensor_vendor.so",
+    required: ["libsensor_vendor"],
+}
