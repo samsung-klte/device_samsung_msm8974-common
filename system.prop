@@ -17,8 +17,6 @@ ro.dalvik.vm.enable_uffd_gc=false
 service.sf.prime_shader_cache=0
 persist.sys.disable_rescue=true
 ro.adb.nonblocking_ffs=false
-ro.adb.secure=0
-persist.sys.usb.config=adb
 
 # Camera
 camera2.portability.force_api=1

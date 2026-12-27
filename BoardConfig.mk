@@ -79,7 +79,7 @@ TARGET_SPECIFIC_HEADER_PATH += $(COMMON_PATH)/include
 
 # Kernel
 BOARD_CUSTOM_BOOTIMG := true
-BOARD_CUSTOM_BOOTIMG_MK := hardware/samsung/mkbootimg.mk
+BOARD_CUSTOM_BOOTIMG_MK := $(COMMON_PATH)/mkbootimg.mk
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom androidboot.bootdevice=msm_sdcc.1 androidboot.boot_devices=any user_debug=31 msm_rtb.filter=0x3F
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
@@ -141,7 +141,7 @@ $(call soong_config_set_bool,libui,legacy_gralloc,true)
 ifneq ($(WITH_TWRP),true)
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/rootdir/etc/fstab.qcom
 endif
-BOARD_RAMDISK_USE_LZ4 := true
+BOARD_RAMDISK_USE_XZ := true
 BOARD_HAS_DOWNLOAD_MODE := true
 TARGET_RECOVERY_DEVICE_DIRS += $(COMMON_PATH)
 TARGET_RECOVERY_DENSITY := xhdpi
