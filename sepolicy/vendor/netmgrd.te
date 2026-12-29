@@ -1,2 +1,4 @@
 get_prop(netmgrd, radio_prop)
 get_prop(netmgrd, default_prop)
+get_prop(netmgrd, boot_status_prop)
+allow netmgrd system_file:file { r_file_perms lock };

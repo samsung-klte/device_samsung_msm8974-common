@@ -3,6 +3,7 @@
 # symlinks. Without the manual restorecon, we would have to allow rild
 # to read any system_data_file:lnk_file.
 selinux_check_context(vendor_init)
+vndbinder_use(vendor_init)
 binder_call(vendor_init, system_server)
 binder_call(vendor_init, servicemanager)
 get_prop(vendor_init, apexd_prop)
