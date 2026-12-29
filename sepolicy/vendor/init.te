@@ -11,6 +11,7 @@ allow init sysfs:file w_file_perms;
 allow init proc:file rw_file_perms;
 allow init system_file:dir { relabelfrom };
 allow init system_file:file { relabelfrom };
+allow init rootfs:dir { relabelfrom };
 allow init vendor_file:file { execute_no_trans };
 allow init hal_health_service:service_manager { add };
 allow init hal_light_service:service_manager { add };
