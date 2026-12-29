@@ -162,7 +162,7 @@
 /(vendor|system/vendor)/lib/camera\.device@.*\.so                                         u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/lib/android\.hardware\.media@1\.0\.so                             u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/lib/android\.hidl\.(allocator|token)@1\.0(-utils)?\.so            u:object_r:same_process_hal_file:s0
-/(vendor|system/vendor)/lib/lib(arcsoft_nighthawk|camera_client|exif|expat|fmq|gui|jpeg|liveframework|mmcamera_faceproc|mmcamera_interface|mmjpeg|mmjpeg_interface|mmqjpeg_codec|qomx_core|qomx_jpegenc|secnativefeature|sensor_vendor|sensorndkbridge|stdc\+\+_vendor|thermalclient|tinyxml2|vdis|yuv)\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib/lib(arcsoft_nighthawk|camera_client|exif|expat|fmq|gui|jpeg|liveframework|mmcamera_interface|mmjpeg|mmjpeg_interface|mmqjpeg_codec|qomx_core|qomx_jpegenc|secnativefeature|sensor_vendor|sensorndkbridge|stdc\+\+_vendor|thermalclient|tinyxml2|vdis|yuv)\.so u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/lib/android\.frameworks\.sensorservice-V1-ndk\.so                 u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/lib/android\.hardware\.sensors-V3-ndk\.so                         u:object_r:same_process_hal_file:s0
 

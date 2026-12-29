@@ -5,3 +5,4 @@ allow cameraserver sysfs_camera:dir search;
 allow cameraserver sysfs_camera:file { open rw_file_perms };
 allow cameraserver camera_socket:sock_file write;
 allow cameraserver video_device:chr_file rw_file_perms;
+allow cameraserver same_process_hal_file:file execmod;
