@@ -93,6 +93,10 @@
         <name>vendor.lineage.touch</name>
         <version>1</version>
         <interface>
+            <name>IKeyDisabler</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
             <name>IGloveMode</name>
             <instance>default</instance>
         </interface>
