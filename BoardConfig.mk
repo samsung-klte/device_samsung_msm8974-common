@@ -56,7 +56,6 @@ TARGET_NO_BOOTLOADER := true
 
 # Camera
 MALLOC_SVELTE_FOR_LIBC32 := true
-TARGET_HAS_LEGACY_CAMERA_HAL1 := true
 
 # Display
 OVERRIDE_RS_DRIVER := libRSDriver_adreno.so

@@ -1,0 +1,37 @@
+//
+// HAL3on1: HAL3 camera module on top of the HAL1 camera module
+// https://github.com/acroreiser/android_device_lenovo_a6010
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "camera.msm8974",
+    srcs: ["HAL3on1-adapter.cpp"],
+    include_dirs: [
+        "frameworks/native/include",
+        // gralloc_priv.h (private_handle_t, HAL_PIXEL_FORMAT_NV12_ENCODEABLE)
+        "hardware/qcom-caf/msm8974/display/libgralloc",
+        "system/media/camera/include",
+    ],
+    cflags: [
+        "-DSYSFS_FLASH_PATH_BRIGHTNESS=\"/sys/class/leds/torch-sec1/brightness\"",
+        "-DSYSFS_FLASH_PATH_BRIGHTNESS_FALLBACK=\"/sys/class/camera/flash/rear_flash\"",
+    ],
+    static_libs: [
+        "android.hardware.camera.common-helper",
+        "libarect",
+    ],
+    shared_libs: [
+        "libcamera_metadata",
+        "libcutils",
+        "libhardware",
+        "liblog",
+        "libui",
+        "libutils",
+    ],
+    header_libs: ["libnativebase_headers"],
+    compile_multilib: "32",
+    relative_install_path: "hw",
+    vendor: true,
+}

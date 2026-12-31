@@ -71,8 +71,8 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.device@3.5 \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.5 \
-    camera.device@1.0-impl \
     camera.device@3.2-impl \
+    camera.legacy.msm8974 \
     camera.msm8974 \
     libandroid_vendor_symlink \
     libcamera_client.vendor \
@@ -83,8 +83,7 @@ PRODUCT_PACKAGES += \
     libshim_camera \
     libstdc++_vendor \
     libstdc++_vendor_symlink \
-    libxml2 \
-    Camera2
+    libxml2
 
 # Charger
 PRODUCT_PACKAGES += \

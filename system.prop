@@ -18,8 +18,6 @@ service.sf.prime_shader_cache=0
 persist.sys.disable_rescue=true
 ro.adb.nonblocking_ffs=false
 
-# Camera
-camera2.portability.force_api=1
 media.stagefright.record-yuv=true
 
 # Dalvikheap

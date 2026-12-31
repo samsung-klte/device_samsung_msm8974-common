@@ -5,7 +5,7 @@
 //
 
 cc_library_shared {
-    name: "camera.msm8974",
+    name: "camera.legacy.msm8974",
     include_dirs: [
         "frameworks/native/include",
         "system/media/camera/include",
