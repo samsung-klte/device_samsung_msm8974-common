@@ -73,8 +73,8 @@ TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
-# Includes
-TARGET_SPECIFIC_HEADER_PATH += $(COMMON_PATH)/include
+# Lights
+$(call soong_config_set,samsungVars,target_specific_header_path,$(COMMON_PATH)/include/light)
 
 # Kernel
 BOARD_CUSTOM_BOOTIMG := true
