@@ -32,6 +32,10 @@
 #define MAX_SIZES_CNT 40
 #define NSEC_PER_33MSEC 33000000LL
 
+#ifndef SYSFS_FLASH_BRIGHTNESS_ON
+#define SYSFS_FLASH_BRIGHTNESS_ON "1"
+#endif
+
 using ::android::hardware::camera::common::helper::CameraParameters;
 using ::android::hardware::camera::common::helper::CameraMetadata;
 using ::android::hardware::camera::common::helper::Size;
@@ -2356,7 +2360,7 @@ static int sysfs_torch_mode(const char* camera_id, bool enabled)
 
     if (!fallback_to_hal1) {
         if (enabled) {
-            int bytes = snprintf(buffer, sizeof(buffer), "1");
+            int bytes = snprintf(buffer, sizeof(buffer), SYSFS_FLASH_BRIGHTNESS_ON);
             ret = write(fd_brightness, buffer, (size_t)bytes);
             if (ret <= 0) {
                 ALOGE("%s: failed to write to sysfs\n", __FUNCTION__);

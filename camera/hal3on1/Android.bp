@@ -16,7 +16,10 @@ cc_library_shared {
     ],
     cflags: [
         "-DSYSFS_FLASH_PATH_BRIGHTNESS=\"/sys/class/leds/torch-sec1/brightness\"",
-        "-DSYSFS_FLASH_PATH_BRIGHTNESS_FALLBACK=\"/sys/class/camera/flash/rear_flash\"",
+        // No second node: rear_flash is not writable by cameraserver
+        "-DSYSFS_FLASH_PATH_BRIGHTNESS_FALLBACK=\"/sys/class/leds/torch-sec1/brightness\"",
+        // max77804k torch level 0-15; 6 matches the kernel's own torch setting
+        "-DSYSFS_FLASH_BRIGHTNESS_ON=\"6\"",
     ],
     static_libs: [
         "android.hardware.camera.common-helper",
