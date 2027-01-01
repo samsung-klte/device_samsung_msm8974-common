@@ -13,6 +13,11 @@ INSTALLED_DTIMAGE_TARGET := $(PRODUCT_OUT)/dt.img
 
 possible_dtb_dirs = $(KERNEL_OUT)/arch/$(KERNEL_ARCH)/boot/
 
+ifneq ($(TARGET_PREBUILT_DT),)
+$(INSTALLED_DTIMAGE_TARGET): $(TARGET_PREBUILT_DT)
+	$(hide) mkdir -p $(dir $@)
+	$(hide) cp $< $@
+else
 define build-dtimage-target
 	$(call pretty,"Target dt image: $@")
 	$(hide) for dir in $(possible_dtb_dirs); do \
@@ -28,6 +33,7 @@ endef
 $(INSTALLED_DTIMAGE_TARGET): $(DTBTOOL) $(INSTALLED_KERNEL_TARGET)
 	$(build-dtimage-target)
 	@echo "Made DT image: $@"
+endif
 
 .PHONY: dtimage
 dtimage: $(INSTALLED_DTIMAGE_TARGET)
