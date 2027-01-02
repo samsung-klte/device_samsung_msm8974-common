@@ -20,6 +20,7 @@
 
 #include "fingerprint_common.h"
 #include "QSEEComAPI.h"
+#include <time.h>
 
 /* QSEE cmd */
 typedef enum trust_zone_cmd_id_t {
@@ -120,7 +121,7 @@ void set_tz_state(worker_state_t state);
 
 int vcs_update_cal_data();
 int vcs_check_state();
-int vcs_start_capture();
+int vcs_start_capture(void *vdev, time_t t);
 void* vcs_authenticate(void* vdev);
 void* vcs_enroll(void* vdev);
 int vcs_start_authenticate(void *vdev);
