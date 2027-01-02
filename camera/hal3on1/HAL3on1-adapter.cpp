@@ -332,6 +332,28 @@ static int camera3_configure_streams(const struct camera3_device *dev, camera3_s
         return -ENODEV;
     }
 
+    // Stop recording left over from the previous stream set, and stop the
+    // preview so that recording-hint can change.
+    if (adapter->video_stream) {
+        HAL1_CALL(hal1_device, disable_msg_type, CAMERA_MSG_VIDEO_FRAME);
+        if (adapter->video_buffer_size > 0) {
+            HAL1_CALL(hal1_device, release_recording_frame, adapter->video_buffer);
+            adapter->video_buffer_size = 0;
+        }
+        HAL1_CALL(hal1_device, stop_recording);
+        adapter->video_stream = false;
+    }
+    HAL1_CALL(hal1_device, stop_preview);
+
+    bool has_video = false;
+    for (uint32_t i = 0; i < stream_config->num_streams; i++) {
+        const camera3_stream_t* stream = stream_config->streams[i];
+        if (stream->stream_type == CAMERA3_STREAM_OUTPUT &&
+            stream->format == HAL_PIXEL_FORMAT_IMPLEMENTATION_DEFINED &&
+            (stream->usage & GRALLOC_USAGE_HW_VIDEO_ENCODER))
+            has_video = true;
+    }
+
     char *settings = HAL1_CALL(hal1_device, get_parameters);
     CameraParameters preview_params;
     preview_params.unflatten(String8(settings));
@@ -370,7 +392,7 @@ static int camera3_configure_streams(const struct camera3_device *dev, camera3_s
                 // Override format for legacy gralloc
                 stream->format = HAL_PIXEL_FORMAT_YCrCb_420_SP;
 
-                if (stream->usage == 0x00010000) {
+                if (stream->usage & GRALLOC_USAGE_HW_VIDEO_ENCODER) {
                     stream->format = HAL_PIXEL_FORMAT_NV12_ENCODEABLE;
                     adapter->video_buffer_size = 0;
                     preview_params.setVideoSize(stream->width, stream->height);
@@ -419,6 +441,9 @@ static int camera3_configure_streams(const struct camera3_device *dev, camera3_s
     preview_params.set("no-display-mode", "1");
 
     preview_params.set("preview-frame-rate", "30");
+
+    preview_params.set("recording-hint", has_video ? "true" : "false");
+    preview_params.set("zsl", has_video ? "off" : "on");
 
     HAL1_CALL(hal1_device, set_parameters, preview_params.flatten());
     current_params = preview_params;
@@ -1292,19 +1317,30 @@ skip_mwb:
                     current_params.set("video-frame-format", "nv12-venus");
                     current_params.set("iso", "auto");
                     current_params.set("exposure-time", "0");
-                    current_params.set("zsl", "on");
+                    current_params.set("zsl", "off");
                     HAL1_CALL(hal1_device, set_parameters, current_params.flatten());
                     HAL1_CALL(hal1_device, enable_msg_type, CAMERA_MSG_VIDEO_FRAME);
-                    HAL1_CALL(hal1_device, start_recording);
-                    adapter->video_stream = true;
+                    int err = HAL1_CALL(hal1_device, start_recording);
+                    if (err) {
+                        ALOGE("start_recording failed: %d", err);
+                        HAL1_CALL(hal1_device, disable_msg_type, CAMERA_MSG_VIDEO_FRAME);
+                    } else {
+                        adapter->video_stream = true;
+                    }
                 }
 
-                while (adapter->video_buffer_size == 0) {
-                    usleep(1);
+                // Wait up to a second, so a silent HAL1 cannot hang us
+                for (int t = 0; adapter->video_stream &&
+                     adapter->video_buffer_size == 0 && t < 1000; t++) {
+                    usleep(1000);
                 }
-                memcpy(buf, adapter->video_buffer, adapter->video_buffer_size);
-                HAL1_CALL(adapter->hal1_device, release_recording_frame, adapter->video_buffer);
-                adapter->video_buffer_size = 0;
+                if (adapter->video_buffer_size > 0) {
+                    memcpy(buf, adapter->video_buffer, adapter->video_buffer_size);
+                    HAL1_CALL(adapter->hal1_device, release_recording_frame, adapter->video_buffer);
+                    adapter->video_buffer_size = 0;
+                } else {
+                    ALOGE("No video frame from HAL1");
+                }
             } else if (output_buffer.stream->width < adapter->stream_width ||
                        output_buffer.stream->height < adapter->stream_height) {
                 get_crop_point(adapter->stream_width, adapter->stream_height,
