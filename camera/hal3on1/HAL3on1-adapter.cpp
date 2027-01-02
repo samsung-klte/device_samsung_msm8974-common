@@ -1865,24 +1865,25 @@ static void camera_convert_parameters(int camera_id, const char *settings, Camer
                      available_thumbnail_sizes,
                      sizeof(available_thumbnail_sizes)/sizeof(int32_t));
 
-    const char* fps_ranges_str = params.get("preview-fps-range");
-
-    int32_t available_fps_ranges[2];
-    size_t j = 0;
-    if (fps_ranges_str) {
+    // Advertise every range HAL1 supports. Apps need the fixed ones
+    // (min == max) to offer a video frame rate.
+    android::Vector<int32_t> fps_ranges;
+    const char* fps_values = params.get("preview-fps-range-values");
+    for (const char* p = fps_values; p && (p = strchr(p, '(')); p++) {
         int min_fps = 0;
         int max_fps = 0;
-        sscanf(fps_ranges_str, "%d,%d", &min_fps, &max_fps);
-
-        for (size_t i = 0; i < preview_sizes.size(); i++) {
-            available_fps_ranges[j] = min_fps / 1000;
-            available_fps_ranges[j+1] = max_fps / 1000;
-            j+=2;
+        if (sscanf(p, "(%d,%d)", &min_fps, &max_fps) == 2) {
+            fps_ranges.push_back(min_fps / 1000);
+            fps_ranges.push_back(max_fps / 1000);
         }
+    }
+    if (fps_ranges.isEmpty()) {
+        fps_ranges.push_back(30);
+        fps_ranges.push_back(30);
     }
 
     metadata->update(ANDROID_CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES,
-                     available_fps_ranges, sizeof(available_fps_ranges));
+                     fps_ranges.array(), fps_ranges.size());
 
     size_t max_stream_configs_size = (picture_sizes.size() + preview_sizes.size() + video_sizes.size()) * scalar_formats_count * 4;
     int32_t available_stream_configs[max_stream_configs_size];
